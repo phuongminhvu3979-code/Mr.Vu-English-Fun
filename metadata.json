@@ -1,0 +1,6 @@
+{
+  "name": "Global Success 6 Interactive English",
+  "description": "Ứng dụng học tiếng Anh tương tác lớp 6 theo chương trình Global Success với đầy đủ 6 Unit, 8 kỹ năng và trợ lý AI chấm điểm giải thích chi tiết.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
