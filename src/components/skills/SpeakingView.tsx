@@ -60,7 +60,6 @@ export const SpeakingView: React.FC<SpeakingViewProps> = ({ student, unit, onSco
   const [speakFeedback, setSpeakFeedback] = useState<AiSpeakingFeedback | null>(null);
   const [speakLoading, setSpeakLoading] = useState(false);
   const [speakError, setSpeakError] = useState<string | null>(null);
-  const [speakSynced, setSpeakSynced] = useState(false);
   const recognitionRef = useRef<SpeechRecognitionInstance | null>(null);
 
   useEffect(() => {
@@ -73,7 +72,6 @@ export const SpeakingView: React.FC<SpeakingViewProps> = ({ student, unit, onSco
     setSpokenText('');
     setSpeakFeedback(null);
     setSpeakError(null);
-    setSpeakSynced(false);
   }, [unit.id]);
 
   const dialogues = unit.speaking.dialogueQuestions;
@@ -162,7 +160,6 @@ export const SpeakingView: React.FC<SpeakingViewProps> = ({ student, unit, onSco
     setSpeakLoading(true);
     setSpeakError(null);
     setSpeakFeedback(null);
-    setSpeakSynced(false);
 
     try {
       const fb = await getAiSpeakingFeedback({
@@ -180,7 +177,6 @@ export const SpeakingView: React.FC<SpeakingViewProps> = ({ student, unit, onSco
         topic: `Unit ${unit.id} - Speaking Practice`,
         score: `${fb.scoreOutOf10}/10`,
       });
-      setSpeakSynced(true);
       onScoreRecorded?.();
     } catch (err) {
       setSpeakError(err instanceof Error ? err.message : 'Không thể chấm bài nói lúc này.');
@@ -337,7 +333,6 @@ export const SpeakingView: React.FC<SpeakingViewProps> = ({ student, unit, onSco
                     setSpokenText('');
                     setSpeakFeedback(null);
                     setSpeakError(null);
-                    setSpeakSynced(false);
                   }}
                   className={`text-left rounded-2xl border p-4 transition cursor-pointer ${
                     active
