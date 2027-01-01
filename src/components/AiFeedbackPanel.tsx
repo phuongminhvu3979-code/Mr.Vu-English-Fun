@@ -1,5 +1,5 @@
 import React from 'react';
-import { Award, CheckCircle2, CloudCheck, Loader2, RotateCcw, Sparkles, XCircle, AlertCircle } from 'lucide-react';
+import { Award, CheckCircle2, Loader2, RotateCcw, Sparkles, XCircle, AlertCircle } from 'lucide-react';
 import type { AiGradingResult, GradingItemPayload } from '../types';
 
 interface AiFeedbackPanelProps {
@@ -10,7 +10,7 @@ interface AiFeedbackPanelProps {
   aiResult: AiGradingResult | null;
   aiLoading: boolean;
   aiError: string | null;
-  scoreSynced: boolean;
+  scoreSynced?: boolean;
   onRetry?: () => void;
   retryLabel?: string;
 }
@@ -23,7 +23,6 @@ export const AiFeedbackPanel: React.FC<AiFeedbackPanelProps> = ({
   aiResult,
   aiLoading,
   aiError,
-  scoreSynced,
   onRetry,
   retryLabel = 'Làm lại bài này',
 }) => {
@@ -48,12 +47,6 @@ export const AiFeedbackPanel: React.FC<AiFeedbackPanelProps> = ({
               </span>
               <span className="text-sm font-semibold text-sky-700 tabular-nums">({pct}%)</span>
             </div>
-            {scoreSynced && (
-              <p className="mt-1 inline-flex items-center gap-1.5 text-xs font-medium text-emerald-700">
-                <CloudCheck className="w-4 h-4 shrink-0" />
-                Đã tự động lưu điểm thống kê của em
-              </p>
-            )}
           </div>
         </div>
 

@@ -2,7 +2,6 @@ import React, { useEffect, useRef, useState } from 'react';
 import {
   AlertCircle,
   CheckCircle2,
-  CloudCheck,
   Loader2,
   Mic,
   MicOff,
@@ -465,12 +464,6 @@ export const SpeakingView: React.FC<SpeakingViewProps> = ({ student, unit, onSco
                     <span className="text-base font-bold text-emerald-900 tabular-nums">
                       Điểm nói AI chấm: {speakFeedback.scoreOutOf10}/10
                     </span>
-                    {speakSynced && (
-                      <span className="inline-flex items-center gap-1.5 text-xs font-medium text-emerald-700">
-                        <CloudCheck className="w-4 h-4" />
-                        Đã gửi điểm thống kê
-                      </span>
-                    )}
                   </div>
                   <p className="font-semibold text-slate-900 text-sm sm:text-base">
                     {speakFeedback.encouragement}

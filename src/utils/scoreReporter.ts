@@ -1,7 +1,7 @@
 import type { ClassName, ScoreRecord } from '../types';
 
 export const SCORE_WEBHOOK_URL =
-  'https://script.google.com/macros/s/AKfycbwjsXO5ODHWNUDUSNMAwOdqeTRAXMxVgX18LcmzOC_BywfpkGoBXNToDXMkW8WkbVtHMQ/exec';
+  'https://script.google.com/macros/s/AKfycbwMRw9dv0mLnUGP2ZmEih41pFfvlRNUvii06GGRWQE4cqtF-LulxkwR-3rLv_meERAWZQ/exec';
 
 const HISTORY_STORAGE_KEY = 'gs6_score_history_v1';
 
